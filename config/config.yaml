@@ -1,0 +1,43 @@
+simulation:
+  start_time: "2025-01-01 12:00:00"
+  duration_seconds: 1800  # 30 minutes to check coverage continuity
+  time_step_ms: 1000     # 1 second step for mobility
+
+constellation:
+  name: "Test_Walker_Delta"
+  altitude_km: 1200
+  inclination_deg: 86.4
+  planes: 6
+  sats_per_plane: 11
+  f_param: 0  # Phasing parameter
+
+ground_segment:
+  # Strategy for user placement
+  user_deployment:
+    center_lat: 41.9028      # Rome center
+    center_lon: 12.4964
+    radius_km: 20.0          # Spread users in a 20km radius
+    num_users: 10            # Number of users to generate randomically
+
+radio:
+  carrier_freq_ghz: 2.0
+  bandwidth_mhz: 30.0
+  sat_tx_power_dbw: 20.0
+  sat_antenna_gain_dbi: 30.0
+  ue_antenna_gain_dbi: 0.0
+  noise_figure_db: 7.0
+  noise_temp_k: 290.0
+  min_elevation_deg: 10.0    # Minimum elevation for visibility
+  scheduler_strategy: "ROUND_ROBIN"
+
+handover:
+  strategy: "CONDITIONAL_A3" # Event A3 (Neighbor becomes better than serving)
+  hysteresis_db: 3.0         # New sat must be 3dB better than current
+  time_to_trigger_s: 5       # Condition must hold for 5 seconds
+  min_elevation_serve: 15.0  # Drop link if current sat goes below this (hard drop)
+
+beamforming:
+  strategy: "USER_TRACKING"  # Options: "NADIR_FIXED", "USER_TRACKING"
+  max_beams_per_sat: 4
+  beam_width_deg: 15.0
+  max_steering_deg: 45.0

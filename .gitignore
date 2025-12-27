@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Project Specific - Ignore Simulation Results
+results/
+*.log
+temp/
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,37 @@
+simulation:
+  start_time: "2025-01-01 12:00:00"
+  duration_seconds: 60  # Short test
+  time_step_ms: 1000
+
+constellation:
+  name: "Dense_Walker_66"
+  altitude_km: 1200
+  inclination_deg: 86.4
+  planes: 6
+  sats_per_plane: 11
+  f_param: 0
+
+ground_segment:
+  # 50 Users in/around Rome to force resource sharing
+  user_deployment:
+    center_lat: 41.9028
+    center_lon: 12.4964
+    radius_km: 10.0
+    num_users: 50
+
+radio:
+  carrier_freq_ghz: 2.0
+  bandwidth_mhz: 30.0
+  sat_tx_power_dbw: 20.0
+  sat_antenna_gain_dbi: 30.0
+  ue_antenna_gain_dbi: 0.0
+  noise_figure_db: 7.0
+  noise_temp_k: 290.0
+  min_elevation_deg: 10.0
+  scheduler_strategy: "ROUND_ROBIN"
+
+beamforming:
+  strategy: "USER_TRACKING"
+  max_beams_per_sat: 4  # Note: only 4 beams for 10 users! 6 will be left out or share.
+  beam_width_deg: 15.0
+  max_steering_deg: 45.0
