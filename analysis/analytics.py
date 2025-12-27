@@ -28,10 +28,42 @@ class AnalyticsEngine:
         # 2. Throughput vs Time per User
         self.plot_metric_over_time(df, 'Throughput_Mbps', 'Throughput Evolution', 'Rate (Mbps)')
         
-        # 3. Satellite Connectivity Gantt (Simplified)
+        # 3. 3GPP Specific: CQI & Modulation Analysis
+        if 'CQI' in df.columns and df['CQI'].max() > 0:
+            self.plot_metric_over_time(df, 'CQI', 'Link Adaptation (CQI) Evolution', 'CQI Index')
+            self.plot_modulation_distribution(df)
+        
+        # 4. Satellite Connectivity Gantt (Simplified)
         self.plot_connectivity_gantt(df)
         
         print(f"Plots saved in {self.plots_dir}")
+
+    def plot_modulation_distribution(self, df):
+        """
+        Plots a histogram/bar chart of modulation schemes used based on CQI.
+        """
+        # Approx mapping based on TS 38.214 Table 5.2.2.1-2
+        def map_cqi_to_mod(cqi):
+            if cqi <= 0: return "Out of Sync"
+            if cqi <= 6: return "QPSK"
+            if cqi <= 9: return "16QAM"
+            if cqi <= 15: return "64QAM"
+            return "Unknown"
+
+        df['Modulation'] = df['CQI'].apply(map_cqi_to_mod)
+        
+        # Count occurrences
+        mod_counts = df['Modulation'].value_counts()
+        
+        plt.figure(figsize=(8, 6))
+        mod_counts.plot(kind='bar', color='skyblue', edgecolor='black')
+        plt.title("Modulation Scheme Distribution")
+        plt.xlabel("Modulation")
+        plt.ylabel("Time Steps (Samples)")
+        plt.grid(axis='y', linestyle='--', alpha=0.7)
+        plt.tight_layout()
+        plt.savefig(os.path.join(self.plots_dir, "modulation_distribution.png"))
+        plt.close()
 
     def plot_metric_over_time(self, df, column, title, ylabel):
         plt.figure(figsize=(10, 6))

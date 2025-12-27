@@ -29,18 +29,18 @@ class ResultsManager:
     def _init_csvs(self):
         with open(self.metrics_file, 'w', newline='') as f:
             writer = csv.writer(f)
-            writer.writerow(['Time', 'User_ID', 'Lat', 'Lon', 'Sat_ID', 'Sat_El', 'Sat_Az', 'SNR_dB', 'Throughput_Mbps', 'BW_MHz'])
+            writer.writerow(['Time', 'User_ID', 'Lat', 'Lon', 'Sat_ID', 'Sat_El', 'Sat_Az', 'SNR_dB', 'Throughput_Mbps', 'BW_MHz', 'Assigned_RBs', 'CQI'])
             
         with open(self.events_file, 'w', newline='') as f:
             writer = csv.writer(f)
             writer.writerow(['Time', 'User_ID', 'Event_Type', 'Details'])
 
-    def log_metric(self, time_iso, user, sat_id, sat_el, sat_az, snr, throughput, bw):
+    def log_metric(self, time_iso, user, sat_id, sat_el, sat_az, snr, throughput, bw, rbs=0, cqi=0):
         with open(self.metrics_file, 'a', newline='') as f:
             writer = csv.writer(f)
             writer.writerow([time_iso, user.id, user.lat, user.lon, sat_id, 
                              f"{sat_el:.2f}", f"{sat_az:.2f}", f"{snr:.2f}", 
-                             f"{throughput:.2f}", f"{bw:.2f}"])
+                             f"{throughput:.2f}", f"{bw:.2f}", rbs, cqi])
 
     def log_event(self, time_iso, user_id, event_type, details):
         with open(self.events_file, 'a', newline='') as f:

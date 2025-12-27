@@ -88,12 +88,17 @@ radio:
   carrier_freq_ghz: 2.0
   bandwidth_mhz: 30.0
   sat_tx_power_dbw: 20.0
-  sat_antenna_gain_dbi: 30.0
   scheduler_strategy: "ROUND_ROBIN"
+  
+  # NEW: Livello Fisico Avanzato (Opzionale)
+  phy_layer:
+    model: "3GPP"      # "SHANNON" (ideale) o "3GPP" (standard 5G NR)
+    numerology: 1      # 0=15kHz, 1=30kHz (SCS)
+    mimo_layers: 2     # Layer MIMO (es. 2x2)
 
 beamforming:
   strategy: "USER_TRACKING"
-  max_beams_per_sat: 4    # Fasci simultanei per satellite
+  max_beams_per_sat: 4
 ```
 
 ### 4. Handover

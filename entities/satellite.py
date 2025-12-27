@@ -11,9 +11,10 @@ class Satellite:
         
         # Radio Components
         self.beam_manager = BeamManager(config['beamforming'], AntennaPattern)
-        # Inizializziamo lo scheduler (prendendo la strategia dalla config se esiste, o RR di default)
-        sched_strat = config['radio'].get('scheduler_strategy', 'ROUND_ROBIN')
-        self.scheduler = ResourceScheduler(strategy=sched_strat)
+        
+        # Inizializziamo lo scheduler passando l'intera config radio
+        # (che contiene sia 'scheduler_strategy' che 'phy_layer')
+        self.scheduler = ResourceScheduler(config['radio'])
         
         self.active_links = []
 

@@ -1,0 +1,48 @@
+simulation:
+  start_time: "2025-01-01 12:00:00"
+  duration_seconds: 60
+  time_step_ms: 1000
+
+constellation:
+  name: "Walker_Delta_3GPP"
+  altitude_km: 600           # Lower orbit -> higher dynamics
+  inclination_deg: 53.0
+  planes: 10
+  sats_per_plane: 20
+  f_param: 0
+
+ground_segment:
+  user_deployment:
+    center_lat: 45.0
+    center_lon: 10.0
+    radius_km: 100.0
+    num_users: 5
+
+radio:
+  carrier_freq_ghz: 2.0
+  bandwidth_mhz: 20.0
+  sat_tx_power_dbw: 25.0
+  sat_antenna_gain_dbi: 35.0
+  ue_antenna_gain_dbi: 0.0
+  noise_figure_db: 5.0
+  noise_temp_k: 290.0
+  min_elevation_deg: 15.0
+  scheduler_strategy: "ROUND_ROBIN"
+  
+  # NEW: 3GPP PHY Configuration
+  phy_layer:
+    model: "3GPP"      # Enables discrete RB allocation
+    numerology: 1      # 30 kHz SCS
+    mimo_layers: 2     # 2x2 MIMO
+
+handover:
+  strategy: "CONDITIONAL_A3"
+  hysteresis_db: 2.0
+  time_to_trigger_s: 3
+  min_elevation_serve: 20.0
+
+beamforming:
+  strategy: "USER_TRACKING"
+  max_beams_per_sat: 8
+  beam_width_deg: 5.0
+  max_steering_deg: 45.0

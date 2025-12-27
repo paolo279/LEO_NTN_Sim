@@ -38,12 +38,20 @@ Il sistema è modulare:
 ### Step 5: Handover Strategy & Analytics (Completato)
 - **Handover**: Implementata logica **A3-Event** (Conditional Handover) basata su Isteresi (dB) e Time-to-Trigger (s).
 - **User Deployment**: Aggiunto supporto per la generazione automatica di utenti in un'area circolare (`user_deployment` in config).
-- **Results Management**: Salvataggio automatico di `metrics.csv`, `events.csv` e grafici.
+- **Results Management**: Salvataggio automatico di `metrics.csv`, `events.csv`.
+
+### Step 6: 3GPP Physical Layer & Reporting (Completato)
+- **Livello Fisico (PHY)**:
+    - Implementato `radio/gpp_standards.py` con tabelle CQI/MCS e configurazione Resource Blocks (RB) da specifica TS 38.214/38.104.
+    - Supporto per **Numerology** (SCS 15/30/60 kHz) e Banda configurabile (es. 5-50 MHz).
+    - Calcolo del Throughput discreto basato su RBs allocati e Efficienza Spettrale (Link Adaptation).
+- **Advanced Reporting**:
+    - Esteso `metrics.csv` con colonne `Assigned_RBs` e `CQI`.
+    - Nuovi grafici automatici: **Modulation Distribution** (istogramma QPSK/16QAM/64QAM) e **CQI Time Evolution**.
 
 ## Roadmap & Possibili Estensioni
 1. **Doppler Shift**: Calcolo dello shift in frequenza dovuto alla velocità orbitale.
-2. **Modelli Atmosferici**: Integrazione di attenuazione da pioggia e gas (ITU-R P.618).
-3. **ISL (Inter-Satellite Links)**: Supporto per il routing tra satelliti.
+
 
 ## Configurazione Radio (Riferimento)
 Attualmente configurato per uno scenario "Direct-to-Cell" in banda S:

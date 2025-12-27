@@ -179,7 +179,14 @@ class SimulationEngine:
                     user_snr = next(u['snr'] for u in requesting_users if u['id'] == res['id'])
                     
                     # LOG METRIC TO CSV
+                    # Extract 3GPP specific metrics if available (default 0)
+                    rbs = res.get('rbs', 0)
+                    cqi = res.get('cqi', 0)
+                    
                     self.results_manager.log_metric(
                         sf_time.utc_iso(), user, sat.id, el_topo, az_topo, 
-                        user_snr, res['throughput_mbps'], res['bw_allocated']
+                        user_snr, res['throughput_mbps'], res['bw_allocated'],
+                        rbs, cqi
                     )
+                    
+                    
